@@ -38,6 +38,30 @@ on-chain, and its output is not financial advice.
 
 Data by CoinGecko API.
 
+## Screenshots
+
+From the live run documented in
+[docs/sample-output.md](docs/sample-output.md) (SOL / USDC pool on
+Meteora, 2 Dec 2026):
+
+![Pool snapshot](docs/images/terminal-snapshot.png)
+
+*Pool snapshot: base and quote prices, liquidity, volume and
+transaction counts, copied from the CoinGecko API response.*
+
+![Window analysis and two-window comparison](docs/images/terminal-windows.png)
+
+*Window analysis and the two-window comparison: the 7-day main window
+(4h candles) next to the last 48 hours (1h candles), same formulas on
+both sides.*
+
+![Fee section and impermanent-loss table](docs/images/terminal-il-table.png)
+
+*The fee section states plainly that the API does not expose this
+pool's fee tier, so no fee earnings are estimated; below it, the
+impermanent-loss table for a $1,000 position, including the fees
+needed to break even with holding.*
+
 ## Setup
 
 Requirements: Python 3.10 or newer. No third-party packages - the
