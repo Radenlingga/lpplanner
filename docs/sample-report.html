@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPPlanner - SOL / USDC</title>
+<style>
+:root{--ink:#17222b;--muted:#5b6b76;--line:#d9e1e6;--accent:#0b5fa5;--page:#eef2f4}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);
+color:var(--ink);max-width:880px;margin:0 auto;padding:1.5rem 1rem 2.5rem;line-height:1.55}
+.masthead{background:#10293e;color:#eaf2f7;border-radius:14px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+.masthead h1{margin:0 0 .3rem;font-size:1.55rem;letter-spacing:.01em}
+.masthead .pool-name{font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+.masthead .meta{color:#b9cbd6;font-size:.92rem;margin:0;word-break:break-all}
+.masthead code{background:rgba(255,255,255,.12);padding:.05rem .35rem;border-radius:5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:1.1rem 1.4rem 1.25rem;margin-bottom:1.2rem;box-shadow:0 1px 3px rgba(16,41,62,.06)}
+.card h2{margin:.1rem 0 .8rem;font-size:1.15rem;color:#10293e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem 1.2rem}
+.stat{border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;background:#f8fafb}
+.stat-label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat-value{display:block;font-size:1.12rem;font-weight:650;margin-top:.15rem}
+table.data-table,table.il-table{border-collapse:collapse;width:100%;font-size:.96rem}
+.data-table th,.il-table th{background:#e8eff4;color:#10293e;text-align:right;
+padding:.5rem .7rem;border-bottom:2px solid var(--line);white-space:nowrap}
+.data-table td,.il-table td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:right}
+.data-table th.left,.data-table td.left,.il-table th.left{text-align:left}
+.data-table tbody tr:nth-child(even),.il-table tbody tr:nth-child(even){background:#f5f8fa}
+.note{color:var(--muted);font-size:.92rem;margin:.7rem 0 0}
+.breakeven{background:#eaf2fb;border-left:5px solid var(--accent);border-radius:8px;
+padding:.8rem 1rem;margin-top:1rem}
+.card.risks{background:#fdf3e3;border:1px solid #ecd9b8;border-left:6px solid #d97706}
+.card.risks h2{color:#8a5205}
+.card.risks ul{margin:.2rem 0 .2rem 1.1rem;padding:0}
+.card.risks li{margin-bottom:.45rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.6rem}
+</style></head><body>
+<header class="masthead">
+<h1>LPPlanner report</h1>
+<p class="pool-name">SOL / USDC &middot; meteora &middot; Solana</p>
+<p class="meta">Pool: <code>HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR</code><br>
+Generated: 2026-12-02 15:31 UTC &middot; Hypothetical position: $1,000.00</p>
+</header>
+
+<section class="card">
+<h2>Pool snapshot</h2>
+<div class="stats"><div class="stat"><span class="stat-label">Base price (SOL)</span><span class="stat-value">$71.982980</span></div><div class="stat"><span class="stat-label">Liquidity (reserve)</span><span class="stat-value">$156,358.17</span></div><div class="stat"><span class="stat-label">Volume 24h</span><span class="stat-value">$6,218,905.26</span></div><div class="stat"><span class="stat-label">Price change 24h</span><span class="stat-value">-1.80%</span></div><div class="stat"><span class="stat-label">Transactions 24h</span><span class="stat-value">51262 buys / 45657 sells</span></div><div class="stat"><span class="stat-label">Pool created</span><span class="stat-value">2026-05-01T00:00:00Z</span></div></div>
+</section>
+
+<section class="card">
+<h2>Window comparison</h2>
+
+<table class="data-table">
+<tr><th class="left">Window</th><th>Candles</th><th class="left">Observed range</th><th>Change</th><th>Volatility / candle</th><th>Annualized volatility</th></tr>
+<tr><td class='left'>Main window (168h span, 4h candles)</td><td>42</td><td class='left'>$67.2592 - $74.1940</td><td>+2.45%</td><td>0.98%</td><td>45.8%</td></tr>
+<tr><td class='left'>Short window (last 48h, 1h candles)</td><td>48</td><td class='left'>$70.1130 - $74.1940</td><td>+1.44%</td><td>0.55%</td><td>51.9%</td></tr>
+</table>
+<p class="note">The short window is the last 48h of hourly candles (recent behaviour); the main window is the full weekly picture. Both windows use the same formulas on their own API candles.</p>
+</section>
+
+<section class="card">
+<h2>Fee earnings estimate</h2>
+
+<p>Fee tier: <strong>not exposed by the CoinGecko API for this pool</strong>, so fee
+earnings are not estimated. Re-run with <code>--fee-tier</code> using the tier from the
+DEX itself if you want an estimate based on that tier.</p>
+<div class="breakeven">
+<strong>Break-even holding estimate:</strong> not computed - this estimate needs a fee tier,
+and no fee tier is available for this pool.
+</div>
+</section>
+
+<section class="card">
+<h2>Impermanent loss table</h2>
+<table class="il-table">
+<thead><tr><th class="left">Price move</th><th>IL %</th><th>LP value</th><th>Hold value</th><th>Fees needed to break even</th></tr></thead>
+<tbody>
+<tr><td>-50%</td><td>-5.72%</td><td>$707.11</td><td>$750.00</td><td>$42.89</td></tr>
+<tr><td>-25%</td><td>-1.03%</td><td>$866.03</td><td>$875.00</td><td>$8.97</td></tr>
+<tr><td>-10%</td><td>-0.14%</td><td>$948.68</td><td>$950.00</td><td>$1.32</td></tr>
+<tr><td>+10%</td><td>-0.11%</td><td>$1,048.81</td><td>$1,050.00</td><td>$1.19</td></tr>
+<tr><td>+25%</td><td>-0.62%</td><td>$1,118.03</td><td>$1,125.00</td><td>$6.97</td></tr>
+<tr><td>+50%</td><td>-2.02%</td><td>$1,224.74</td><td>$1,250.00</td><td>$25.26</td></tr>
+</tbody></table>
+<p class="note">Full-range constant-product model on a position of $1,000.00.
+Concentrated-liquidity positions deviate from this model: more loss inside a narrow range,
+and no fees while out of range.</p>
+</section>
+
+<section class="card risks">
+<h2>Risks, plainly</h2>
+<ul>
+<li><strong>Impermanent loss</strong> grows with price movement; concentrated-liquidity pools
+(Raydium CLMM, Orca Whirlpools, Meteora DLMM) concentrate it further and earn nothing while
+the price is out of range.</li>
+<li><strong>Volatility</strong> annualization assumes returns are independent over time.
+Crypto returns cluster, so real short-window risk can be higher.</li>
+<li><strong>Fee estimates</strong> assume today's volume and liquidity persist. Treat the APR
+as an upper bound, not a promise; this report shows no profit guarantee.</li>
+<li><strong>Smart-contract and platform risk:</strong> pool contracts and the DEX itself can
+be exploited or paused. This tool does not audit them.</li>
+<li><strong>Liquidity risk:</strong> reserves shown are a snapshot. If liquidity leaves, your
+share of a smaller pool and your exit price change.</li>
+<li>This is a planning estimate from public market data, <strong>not financial advice</strong>
+and not an execution tool. Nothing is signed or sent on-chain.</li>
+</ul>
+</section>
+
+<footer>Data by CoinGecko API</footer>
+</body></html>
